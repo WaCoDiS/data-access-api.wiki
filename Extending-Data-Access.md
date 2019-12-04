@@ -5,7 +5,7 @@ This section describes the code additions that have to be made so that WaCoDiS D
 ***
 
 Precondition:  
-Java classes must be generated for the new data types that have been added to the schema. This can be done by executing `mvn clean install -p download-generate-models` for the _Wacodis Data Access Models_ module.
+Java classes must be generated for the new data types that have been added to the schema. This can be done by executing `mvn clean install -p download-generate-models` for the _Wacodis Data Access Models_ module. To avoid conflicts newly generated classes should be added to the specific (feature) branch in the [remote repository](https://github.com/WaCoDiS/data-access-api).
 
 ***
 #### Filter Provider
