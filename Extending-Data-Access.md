@@ -43,3 +43,8 @@ Note that a resource does not necessarily provide access to complete data set. S
 
 
 ### Integrate new ProductBackend for WacodisProductDataEnvelope
+
+The attribute *serviceDefinition* of [WacodisProductDataEnvelope](https://github.com/WaCoDiS/apis-and-workflows/blob/master/openapi/src/main/definitions/wacodis-schemas.yml) describes the service which stores the described data. The serviceDefintion is a subtype of *AbstractBackend*. To support a new backend type the Data Access Data Wrapper module must be extended. If the subtype of AbstractBackend is unknown to DataAccess, it will only match the common attributes of supertype AbstractBackend (that means that only the backend type is compared but not the specific attributes). The changes are relevant to API endpoint */dataAccess/dataenvelopes/search*.
+
+1. The interface *ProductBackendFilterProvider* must be implemented for the new backend type. The interface defines two methods. The generic type T is the specific AbsractBackend type (e.g _MyNewBackendType_). The method *getFilterForBackend* must return a list that contains all filter expressions (QueryBuilder) that are needed to compare the (relevant) attributes of the specific backend. The method _supportedBackendType_ should return the class object of the type T (typically _return MyNewBackendType.class_). 
+2. In the class *BackendTypeFilterFactory*, method *getFilterForBackend* must be extended so that the appropriate implementation of interface *ProductBackendFilterProvider* is called for the new backend type (extend the if-statement).
