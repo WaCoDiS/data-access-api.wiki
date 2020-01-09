@@ -40,3 +40,6 @@ Note that a resource does not necessarily provide access to complete data set. S
 
 ##### Aditional Resources
 [WaCoDiS Core Engine](https://github.com/WaCoDiS/core-engine)
+
+
+### Integrate new ProductBackend for WacodisProductDataEnvelope
