@@ -34,6 +34,10 @@ Note that a resource does not necessarily provide access to complete data set. S
 
 2. Register the new DataEnvelopeToResourceConverter implementation by extending the the if-statement in class [DataEnvelopeToResourceConversionHelper](https://github.com/WaCoDiS/data-access-api/blob/develop/data-access-datawrapper/src/main/java/de/wacodis/data/access/datawrapper/resourceconverter/DataEnvelopeToResourceConversionHelper.java) (method _convertToResource_). 
 
+#### Register corresponding DataEnvelope type for new subtype of AbstractSubsetDefinition
+
+Usually there is a corresponding subtype of AbstractDataEnvelope for each subtype of AbstractSubsetDefinition. For example, CopernicusSubsetDefinition corresponds with CopernicusDataEnvelope and SensorWebSubsetDefinition corresponds with SensorWebDataEnvelope. Data Access receives the information about these relationships by calling the static method _getCorrespondingDataEnvelopeSourceType_ from class [SubsetDefinitionDataEnvelopeSourceTypeMapping](https://github.com/WaCoDiS/data-access-api/blob/develop/data-access-datawrapper/src/main/java/de/wacodis/data/access/datawrapper/elasticsearch/util/SubsetDefinitionDataEnvelopeSourceTypeMapping.java). For a new type of SubsetDefinition this method must return the source type of the associated (new) type of DataEnvelope. It is recommended to simply extend the existing HashMap (_SOURCETYPEMAPPING_) in the class to implement this behavior. In some cases, there is no DataEnvelope associated with a subtype of AbstractSubsetDefinition (e.g. StaticSubsetDefinition). In this case no changes need to be made. If no corresponding subtype of AbstractDataEnvelope is registered Data Access API will not return resources (empty list) for inputs of that subtype of AbstractSubsetDefinition when calling its _/dataAccess/resources/search_ endpoint.
+
 #### Additional Changes
 
 1. In addition to the changes to WaCoDiS Data Access, the [WaCoDiS Core Engine](https://github.com/WaCoDiS/core-engine/wiki/Extending-Core-Engine#integrate-new-dataenvelopes-and-subsetdefinitions) must also be extended to handle new data types. 
